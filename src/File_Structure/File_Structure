@@ -1,0 +1,75 @@
+recipe-book-app-client/
+├── public/
+│    
+│
+├── src/
+│
+│   ├── assets/                      # Static files (images/icons)
+│   │   └── images/
+│
+│   ├── components/                 # Reusable components
+│   │   ├── common/                 # Button, Loader, Title, Rating etc.
+│   │   │   ├── PrimaryButton.jsx
+│   │   │   ├── Loader.jsx
+│   │   │   ├── SectionTitle.jsx
+│   │   │   └── Rating.jsx
+│   │   ├── layout/                 # Navbar, Footer
+│   │   │   ├── Navbar.jsx
+│   │   │   ├── Footer.jsx
+│   │   │   └── ThemeToggle.jsx
+│   │   └── recipe/                 # Recipe specific
+│   │       ├── RecipeDetails.jsx
+│   │       └── RecipeList.jsx
+│   │       
+│
+│   ├── context/                   # Context API
+│   │   └── AuthContext.jsx
+│   │   └── LikeContext.jsx
+│
+│   ├── hooks/                      # Custom Hooks
+│   │   ├── useAuth.js
+│   │   └── useFetch.js
+│
+│   ├── layouts/                    # Optional layout wrappers
+│   │   └── MainLayout.jsx
+│   ├── firebase/                    # Firebase configuration
+│   │   └── firebase.Config.js
+│
+│   ├── pages/                      # Route-based pages
+│   │   ├── Home/
+│   │   │   └── Home.jsx
+│   │   ├── AllRecipes/
+│   │   │   └── AllRecipes.jsx
+│   │   ├── MyRecipes/
+│   │   │   └── MyRecipes.jsx
+│   │   ├── AddRecipe/
+│   │   │   └── AddRecipe.jsx
+│   │   ├── RecipeDetails/
+│   │   │   └── RecipeDetails.jsx
+│   │   ├── Login/
+│   │   │   └── Login.jsx
+│   │   ├── Register/
+│   │   │   └── Register.jsx
+│   │   ├── MyProfile/
+│   │   │   └── Profile.jsx
+│   │   ├── Feedback/
+│   │   │   └── Feedback.jsx
+│   │   ├── HelpAndSupport/
+│   │   │   └── HelpAndSupport.jsx
+│   │   ├── UpdateProfile/
+│   │   │   └── UpdateProfile.jsx
+│   │   └── ErrorPage/
+│   │       └── ErrorPage.jsx
+│
+│   ├── routes/                     # All routes and guards
+│   │   ├── AppRoutes.jsx
+│   │   └── PrivateRoute.jsx
+│
+│   ├── App.jsx                     # Root component
+│   └── main.jsx                    # Vite entry file
+│
+├── .env                            # Environment variables
+├── .gitignore
+├── package.json
+├── vite.config.js
+└── README.md                       # Project overview & instructions
