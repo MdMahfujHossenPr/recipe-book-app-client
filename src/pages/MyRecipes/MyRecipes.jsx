@@ -31,16 +31,32 @@ const MyRecipes = () => {
   }, [user]);
 
   const handleDelete = async (id) => {
-    const confirm = window.confirm(
+    console.log("Attempting to delete recipe with id:", id);
+    const confirmDelete = window.confirm(
       "Are you sure you want to delete this recipe?"
     );
-    if (!confirm) return;
+    if (!confirmDelete) return;
 
     try {
-      await axios.delete(`http://localhost:5000/api/recipes/${id}`);
-      setRecipes((prev) => prev.filter((r) => r._id !== id));
+      const res = await axios.delete(
+        `http://localhost:5000/api/recipes/${id}?userEmail=${encodeURIComponent(
+          user.email
+        )}`
+      );
+      console.log("Delete response:", res);
+      if (res.status === 200 || res.status === 204) {
+        setRecipes((prev) => prev.filter((r) => r._id !== id));
+      } else if (res.data && res.data.message) {
+        alert("Failed to delete recipe: " + res.data.message);
+      } else {
+        alert("Failed to delete recipe. Please try again.");
+      }
     } catch (err) {
-      console.error("Error deleting recipe:", err);
+      alert(
+        "Error deleting recipe: " +
+          (err?.response?.data?.message || err.message)
+      );
+      console.error("Delete error:", err);
     }
   };
 

@@ -27,9 +27,9 @@ const AllRecipes = () => {
       const res = await axios.get(url);
       setRecipes(res.data);
     } catch (err) {
-      console.error("রেসিপি লোড করতে সমস্যা:", err);
+      console.error("Error loading recipes:", err);
       setError(
-        "রেসিপি লোড করা সম্ভব হলো না। অনুগ্রহ করে পরে আবার চেষ্টা করুন।"
+        "Failed to load recipes. Please try again later."
       );
     } finally {
       setLoading(false);
@@ -71,7 +71,7 @@ const AllRecipes = () => {
       }
       window.dispatchEvent(
         new CustomEvent("show-toast", {
-          detail: { type: "success", message: "লাইক সফল হয়েছে!" },
+          detail: { type: "success", message: "Like successful!" },
         })
       );
     } else {
@@ -79,7 +79,7 @@ const AllRecipes = () => {
         new CustomEvent("show-toast", {
           detail: {
             type: "error",
-            message: "❌ লাইক করা যায়নি, আবার চেষ্টা করুন।",
+            message: "❌ Failed to like, please try again.",
           },
         })
       );
@@ -90,7 +90,7 @@ const AllRecipes = () => {
   if (loading) {
     return (
       <p className="text-center mt-10 text-lg font-semibold text-gray-600">
-        রেসিপি লোড হচ্ছে...
+        Loading recipes...
       </p>
     );
   }
@@ -103,7 +103,7 @@ const AllRecipes = () => {
           onClick={fetchRecipes}
           className="bg-red-500 hover:bg-red-600 text-white px-4 py-2 rounded-md transition"
         >
-          আবার চেষ্টা করুন
+          Try Again
         </button>
       </div>
     );
@@ -112,7 +112,7 @@ const AllRecipes = () => {
   if (recipes.length === 0) {
     return (
       <p className="text-center mt-10 text-lg font-medium text-yellow-600">
-        কোনো রেসিপি পাওয়া যায়নি।
+        No recipes found.
       </p>
     );
   }
@@ -120,7 +120,7 @@ const AllRecipes = () => {
   return (
     <main className="p-6 max-w-screen-xl mx-auto">
       <h1 className="text-3xl font-bold mb-8 text-center text-gray-800">
-        🍲 সকল রেসিপি
+        🍲 All Recipes
       </h1>
       <div className="mb-6 flex flex-col sm:flex-row items-center gap-4 justify-between">
         <div>
@@ -157,7 +157,7 @@ const AllRecipes = () => {
                 }}
                 className="bg-blue-500 hover:bg-blue-600 text-white px-4 py-2 rounded-md text-sm w-full transition duration-200"
               >
-                বিস্তারিত দেখুন
+                View Details
               </button>
               <button
                 onClick={(e) => {

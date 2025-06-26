@@ -2,6 +2,7 @@ import React, { useState, useEffect, useRef } from "react";
 import { Link, NavLink, useNavigate } from "react-router-dom";
 import { useAuth } from "../../context/AuthContext";
 import { FaUserCircle, FaBars, FaTimes } from "react-icons/fa";
+import ThemeToggle from "./ThemeToggle";
 
 const Navbar = () => {
   const { user, logout } = useAuth();
@@ -43,33 +44,36 @@ const Navbar = () => {
 
   return (
     <nav
-      className="fixed top-0 left-0 w-full z-50 backdrop-blur-md bg-gray-900/90 shadow-lg transition-all duration-500"
+      className="fixed top-0 left-0 w-full z-50 backdrop-blur-md bg-gray-900/90 dark:bg-gray-800/95 shadow-lg transition-all duration-500 border-b border-gray-200 dark:border-gray-700"
       style={{ margin: 0, left: 0, transform: "none" }}
     >
       <div className="flex justify-between h-16 items-center">
         {/* Logo */}
         <Link
           to="/"
-          className="text-3xl font-extrabold text-white hover:text-gray-200 transition-shadow duration-300 shadow-gray-900/40 hover:shadow-lg"
+          className="text-3xl font-extrabold text-gray-900 dark:text-white hover:text-gray-700 dark:hover:text-gray-200 transition-shadow duration-300 shadow-gray-900/40 hover:shadow-lg"
         >
           RecipeBook{" "}
           <span role="img" aria-label="bowl">
             🍲
           </span>
         </Link>
+        {/* Theme Toggle Button */}
+        <div className="ml-4">
+          <ThemeToggle />
+        </div>
 
         {/* Desktop nav */}
-        <div className="hidden md:flex items-center gap-10 font-medium text-gray-100">
+        <div className="hidden md:flex items-center gap-10 font-medium text-gray-900 dark:text-gray-100">
           {navLinks.map(({ to, label }) => (
             <NavLink
               key={to}
               to={to}
               className={({ isActive }) =>
-                `hover:text-white transition px-3 py-2 rounded-lg ${
-                  isActive
-                    ? "text-white font-semibold bg-gray-800/70 shadow-md"
-                    : "text-gray-100"
-                }`
+                `hover:text-gray-900 dark:hover:text-white transition px-3 py-2 rounded-lg ` +
+                (isActive
+                  ? "text-white font-semibold bg-gray-800/70 dark:bg-gray-700/80 shadow-md"
+                  : "text-gray-900 dark:text-gray-100")
               }
             >
               {label}

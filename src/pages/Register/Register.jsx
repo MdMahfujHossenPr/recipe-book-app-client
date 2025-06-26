@@ -112,11 +112,8 @@ const Register = () => {
         photoURL:
           formData.photoURL || "https://i.ibb.co/2kRZ1Z5/default-avatar.png",
       });
-      await user.reload();
-      // Use the updated user object directly
-      const updatedUser = auth.currentUser; // Use auth.currentUser after reload for latest info
-
-      await sendUserToBackend(updatedUser, "manual", formData.password);
+      // Don't wait for user.reload(); use formData for instant UI update
+      await sendUserToBackend(user, "manual", formData.password);
 
       const nameToSet = formData.name;
       const photoToSet =
@@ -126,22 +123,22 @@ const Register = () => {
       localStorage.setItem(
         "user",
         JSON.stringify({
-          uid: updatedUser.uid,
-          email: updatedUser.email,
+          uid: user.uid,
           name: nameToSet,
+          email: user.email,
           profilePicture: photoToSet,
           authProvider: "manual",
         })
       );
       if (typeof setUser === "function") {
         setUser({
-          uid: updatedUser.uid,
-          email: updatedUser.email,
+          uid: user.uid,
           name: nameToSet,
+          email: user.email,
           profilePicture: photoToSet,
           authProvider: "manual",
         });
-        window.dispatchEvent(new Event("storage")); // Force AuthContext to sync instantly
+        window.dispatchEvent(new Event("storage"));
       }
 
       window.dispatchEvent(
@@ -185,11 +182,23 @@ const Register = () => {
       localStorage.setItem(
         "user",
         JSON.stringify({
+          uid: user.uid,
           name: user.displayName,
           email: user.email,
-          photoURL: user.photoURL,
+          profilePicture: user.photoURL,
+          authProvider: "google",
         })
       );
+      if (typeof setUser === "function") {
+        setUser({
+          uid: user.uid,
+          name: user.displayName,
+          email: user.email,
+          profilePicture: user.photoURL,
+          authProvider: "google",
+        });
+        window.dispatchEvent(new Event("storage"));
+      }
 
       window.dispatchEvent(
         new CustomEvent("show-toast", {

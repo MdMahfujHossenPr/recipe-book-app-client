@@ -147,104 +147,76 @@ const Home = () => {
         </div>
       </section>
 
-      {/* Unique Section: Ingredient Explorer */}
-      <section className="py-16 px-4 max-w-5xl mx-auto">
-        <h2 className="text-3xl md:text-4xl font-bold text-blue-400 mb-10 text-center">
-          Ingredient Explorer
-        </h2>
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
+      {/* Step-by-Step Cooking Section */}
+      <section className="px-4 py-16 bg-gradient-to-r from-cyan-50 to-blue-100 dark:from-gray-900 dark:to-gray-800 rounded-2xl shadow-xl my-10">
+        <motion.h2
+          className="text-2xl md:text-3xl font-bold text-center text-blue-700 dark:text-blue-300 mb-8"
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.1 }}
+        >
+          🍳 Step-by-Step Cooking Journey
+        </motion.h2>
+        <div className="flex flex-wrap justify-center gap-8">
           {[
-            { icon: "🍅", name: "Tomato", desc: "Rich in vitamin C and lycopene." },
-            { icon: "🥕", name: "Carrot", desc: "Great for eyesight and skin." },
-            { icon: "🧄", name: "Garlic", desc: "Boosts immunity and flavor." },
-            { icon: "🍋", name: "Lemon", desc: "Adds zest and vitamin C." },
-            { icon: "🥦", name: "Broccoli", desc: "Packed with fiber and nutrients." },
-            { icon: "🌶️", name: "Chili", desc: "Spices up any dish." },
-            { icon: "🧀", name: "Cheese", desc: "Creamy, tangy, and delicious." },
-            { icon: "🍚", name: "Rice", desc: "Staple food for billions." },
-          ].map((item, i) => (
-            <div key={item.name}>
-              <motion.div
-                className="bg-gray-900 border border-blue-700 rounded-2xl shadow-xl p-6 flex flex-col items-center hover:scale-105 transition-transform cursor-pointer"
-                initial={{ scale: 0.8, opacity: 0 }}
-                whileInView={{ scale: 1, opacity: 1 }}
-                transition={{ duration: 0.6, delay: 0.1 * i }}
-                viewport={{ once: true }}
-                whileHover={{ rotate: [0, 8, -8, 0] }}
-              >
-                <span className="text-5xl mb-3">{item.icon}</span>
-                <h3 className="text-lg font-semibold text-blue-300 mb-1">
-                  {item.name}
-                </h3>
-                <p className="text-blue-200 text-center text-sm">
-                  {item.desc}
-                </p>
-              </motion.div>
-            </div>
+            "Gather Ingredients",
+            "Prepare Ingredients",
+            "Start Cooking",
+            "Simmer & Stir",
+            "Taste & Adjust",
+            "Serve & Enjoy!",
+          ].map((step, idx) => (
+            <motion.div
+              key={step}
+              className="bg-white dark:bg-gray-900 rounded-xl shadow-lg p-6 w-64 flex flex-col items-center border border-blue-100 dark:border-gray-700"
+              initial={{ opacity: 0, y: 40 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.2 + idx * 0.1 }}
+              whileHover={{ scale: 1.05 }}
+            >
+              <span className="text-4xl mb-3">
+                {["🛒", "🔪", "🔥", "🥄", "👅", "🍽️"][idx]}
+              </span>
+              <span className="font-semibold text-lg text-blue-700 dark:text-blue-200 mb-2">
+                Step {idx + 1}
+              </span>
+              <span className="text-gray-700 dark:text-gray-200 text-center">
+                {step}
+              </span>
+            </motion.div>
           ))}
         </div>
       </section>
 
-      {/* Unique Section: Recipe Mood Board */}
-      <section className="py-16 px-4 max-w-6xl mx-auto">
-        <h2 className="text-3xl md:text-4xl font-bold text-blue-400 mb-10 text-center">
-          Recipe Mood Board
-        </h2>
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
-          {[
-            {
-              img: "https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=400&q=80",
-              label: "Family Dinner",
-            },
-            {
-              img: "https://images.unsplash.com/photo-1464306076886-debca5e8a6b0?auto=format&fit=crop&w=400&q=80",
-              label: "Street Food",
-            },
-            {
-              img: "https://images.unsplash.com/photo-1519864600265-abb23847ef2c?auto=format&fit=crop&w=400&q=80",
-              label: "Healthy Start",
-            },
-            {
-              img: "https://images.unsplash.com/photo-1502741338009-cac2772e18bc?auto=format&fit=crop&w=400&q=80",
-              label: "Sweet Moments",
-            },
-            {
-              img: "https://images.unsplash.com/photo-1519864600265-abb23847ef2c?auto=format&fit=crop&w=400&q=80",
-              label: "Brunch Vibes",
-            },
-            {
-              img: "https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=400&q=80",
-              label: "Classic Comfort",
-            },
-            {
-              img: "https://images.unsplash.com/photo-1464306076886-debca5e8a6b0?auto=format&fit=crop&w=400&q=80",
-              label: "Spicy Adventure",
-            },
-            {
-              img: "https://images.unsplash.com/photo-1502741338009-cac2772e18bc?auto=format&fit=crop&w=400&q=80",
-              label: "Dessert Dreams",
-            },
-          ].map((item, i) => (
-            <div key={item.label + i}>
-              <motion.div
-                className="relative group rounded-2xl overflow-hidden shadow-xl border-2 border-blue-700 bg-gray-900"
-                initial={{ scale: 0.9, opacity: 0 }}
-                whileInView={{ scale: 1, opacity: 1 }}
-                transition={{ duration: 0.7, delay: 0.1 * i }}
-                viewport={{ once: true }}
-              >
-                <img
-                  src={item.img}
-                  alt={item.label}
-                  className="w-full h-40 object-cover group-hover:scale-110 transition-transform duration-500"
-                />
-                <div className="absolute bottom-0 left-0 w-full bg-gradient-to-t from-black/80 to-transparent p-3">
-                  <span className="text-blue-200 font-semibold text-lg drop-shadow-lg">
-                    {item.label}
-                  </span>
-                </div>
-              </motion.div>
-            </div>
+      {/* Just Arrived Section */}
+      <section className="px-4 py-16 bg-gradient-to-r from-pink-50 to-purple-100 dark:from-gray-900 dark:to-gray-800 rounded-2xl shadow-xl my-10">
+        <motion.h2
+          className="text-2xl md:text-3xl font-bold text-center text-purple-700 dark:text-purple-300 mb-8"
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.1 }}
+        >
+          🆕 Just Arrived Recipes
+        </motion.h2>
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-10 min-h-[150px]">
+          {/* Example static cards, replace with real data if available */}
+          {[1, 2, 3].map((i) => (
+            <motion.div
+              key={i}
+              className="bg-white dark:bg-gray-900 rounded-xl shadow-lg p-6 flex flex-col items-center border border-purple-100 dark:border-gray-700"
+              initial={{ opacity: 0, y: 40 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.2 + i * 0.1 }}
+              whileHover={{ scale: 1.05 }}
+            >
+              <span className="text-4xl mb-3">🍰</span>
+              <span className="font-semibold text-lg text-purple-700 dark:text-purple-200 mb-2">
+                New Recipe {i}
+              </span>
+              <span className="text-gray-700 dark:text-gray-200 text-center">
+                Delicious and easy to make!
+              </span>
+            </motion.div>
           ))}
         </div>
       </section>
