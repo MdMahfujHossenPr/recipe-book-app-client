@@ -8,7 +8,6 @@ const Navbar = () => {
   const navigate = useNavigate();
   const [dropdownOpen, setDropdownOpen] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
   const dropdownRef = useRef(null);
 
   // Close dropdown if clicked outside
@@ -20,15 +19,6 @@ const Navbar = () => {
     };
     document.addEventListener("mousedown", handleClickOutside);
     return () => document.removeEventListener("mousedown", handleClickOutside);
-  }, []);
-
-  // Change navbar style on scroll
-  useEffect(() => {
-    const onScroll = () => {
-      setScrolled(window.scrollY > 30);
-    };
-    window.addEventListener("scroll", onScroll);
-    return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
   const handleLogout = () => {
@@ -53,34 +43,32 @@ const Navbar = () => {
 
   return (
     <nav
-      className={`fixed w-full top-4 left-0 z-50 transition-all duration-500
-        ${
-          scrolled
-            ? "backdrop-blur-md bg-white/50 shadow-lg translate-y-0"
-            : "bg-white/30 shadow-none -translate-y-4"
-        } rounded-xl max-w-7xl mx-auto px-6 sm:px-8 lg:px-12`}
-      style={{ margin: "0 auto", left: "50%", transform: "translateX(-50%)" }}
+      className="fixed top-0 left-0 w-full z-50 backdrop-blur-md bg-gray-900/90 shadow-lg transition-all duration-500"
+      style={{ margin: 0, left: 0, transform: "none" }}
     >
       <div className="flex justify-between h-16 items-center">
         {/* Logo */}
         <Link
           to="/"
-          className="text-3xl font-extrabold text-blue-700 hover:text-blue-800 transition-shadow duration-300 shadow-blue-400/70 hover:shadow-lg"
+          className="text-3xl font-extrabold text-white hover:text-gray-200 transition-shadow duration-300 shadow-gray-900/40 hover:shadow-lg"
         >
-          RecipeBook <span role="img" aria-label="bowl">🍲</span>
+          RecipeBook{" "}
+          <span role="img" aria-label="bowl">
+            🍲
+          </span>
         </Link>
 
         {/* Desktop nav */}
-        <div className="hidden md:flex items-center gap-10 font-medium text-gray-700">
+        <div className="hidden md:flex items-center gap-10 font-medium text-gray-100">
           {navLinks.map(({ to, label }) => (
             <NavLink
               key={to}
               to={to}
               className={({ isActive }) =>
-                `hover:text-blue-700 transition px-3 py-2 rounded-lg ${
+                `hover:text-white transition px-3 py-2 rounded-lg ${
                   isActive
-                    ? "text-blue-700 font-semibold bg-blue-100 shadow-md"
-                    : "text-gray-700"
+                    ? "text-white font-semibold bg-gray-800/70 shadow-md"
+                    : "text-gray-100"
                 }`
               }
             >
@@ -94,24 +82,24 @@ const Navbar = () => {
                 onClick={() => setDropdownOpen(!dropdownOpen)}
                 aria-haspopup="true"
                 aria-expanded={dropdownOpen}
-                className="flex items-center gap-3 focus:outline-none focus:ring-2 focus:ring-blue-400 rounded-lg px-2 py-1 hover:bg-blue-50 transition"
+                className="flex items-center gap-3 focus:outline-none focus:ring-2 focus:ring-gray-200 rounded-lg px-2 py-1 hover:bg-gray-800/30 transition"
               >
                 {userPhoto ? (
                   <img
                     src={userPhoto}
                     alt="User profile"
-                    className="w-10 h-10 rounded-full border-2 border-blue-600 object-cover hover:brightness-90 transition"
+                    className="w-10 h-10 rounded-full border-2 border-gray-200 object-cover hover:brightness-90 transition"
                   />
                 ) : (
-                  <FaUserCircle className="text-4xl text-gray-600" />
+                  <FaUserCircle className="text-4xl text-gray-100" />
                 )}
-                <span className="text-blue-800 font-semibold">{userName}</span>
+                <span className="text-white font-semibold">{userName}</span>
               </button>
 
               {/* Dropdown menu */}
               {dropdownOpen && (
                 <div
-                  className="absolute right-0 mt-2 w-56 bg-white shadow-xl rounded-2xl py-3 z-50 ring-1 ring-black ring-opacity-5
+                  className="absolute right-0 mt-2 w-56 bg-gray-900/95 shadow-xl rounded-2xl py-3 z-50 ring-1 ring-gray-900 ring-opacity-10
                     animate-fadeIn origin-top-right"
                   role="menu"
                   aria-label="User menu"
@@ -119,7 +107,7 @@ const Navbar = () => {
                   <NavLink
                     to="/my-profile"
                     onClick={() => setDropdownOpen(false)}
-                    className="block px-5 py-2 text-gray-700 hover:bg-blue-100 rounded-lg"
+                    className="block px-5 py-2 text-gray-100 hover:bg-gray-800/30 rounded-lg"
                     role="menuitem"
                   >
                     My Profile
@@ -127,7 +115,7 @@ const Navbar = () => {
                   <NavLink
                     to="/update-profile"
                     onClick={() => setDropdownOpen(false)}
-                    className="block px-5 py-2 text-gray-700 hover:bg-blue-100 rounded-lg"
+                    className="block px-5 py-2 text-gray-100 hover:bg-gray-800/30 rounded-lg"
                     role="menuitem"
                   >
                     Update Profile
@@ -135,7 +123,7 @@ const Navbar = () => {
                   <NavLink
                     to="/feedback"
                     onClick={() => setDropdownOpen(false)}
-                    className="block px-5 py-2 text-gray-700 hover:bg-blue-100 rounded-lg"
+                    className="block px-5 py-2 text-gray-100 hover:bg-gray-800/30 rounded-lg"
                     role="menuitem"
                   >
                     Feedback
@@ -143,14 +131,14 @@ const Navbar = () => {
                   <NavLink
                     to="/help"
                     onClick={() => setDropdownOpen(false)}
-                    className="block px-5 py-2 text-gray-700 hover:bg-blue-100 rounded-lg"
+                    className="block px-5 py-2 text-gray-100 hover:bg-gray-800/30 rounded-lg"
                     role="menuitem"
                   >
                     Help & Support
                   </NavLink>
                   <button
                     onClick={handleLogout}
-                    className="block w-full text-left px-5 py-2 text-red-600 hover:bg-red-100 rounded-lg font-semibold"
+                    className="block w-full text-left px-5 py-2 text-red-200 hover:bg-red-100 rounded-lg font-semibold"
                     role="menuitem"
                   >
                     Logout
@@ -162,13 +150,13 @@ const Navbar = () => {
             <>
               <NavLink
                 to="/login"
-                className="text-blue-700 font-semibold hover:underline px-4 py-2 rounded-lg"
+                className="text-gray-100 font-semibold hover:underline px-4 py-2 rounded-lg"
               >
                 Login
               </NavLink>
               <NavLink
                 to="/register"
-                className="bg-blue-700 text-white px-5 py-2 rounded-lg hover:bg-blue-800 transition"
+                className="bg-gray-800 text-white px-5 py-2 rounded-lg hover:bg-gray-900 transition"
               >
                 Register
               </NavLink>
@@ -179,7 +167,7 @@ const Navbar = () => {
         {/* Mobile menu button */}
         <button
           onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-          className="md:hidden text-gray-700 hover:text-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-400 rounded-lg p-2 transition"
+          className="md:hidden text-gray-100 hover:text-white focus:outline-none focus:ring-2 focus:ring-gray-200 rounded-lg p-2 transition"
           aria-label="Toggle menu"
         >
           {mobileMenuOpen ? <FaTimes size={24} /> : <FaBars size={24} />}
@@ -188,16 +176,16 @@ const Navbar = () => {
 
       {/* Mobile menu */}
       {mobileMenuOpen && (
-        <div className="md:hidden bg-white/90 shadow-lg border-t border-gray-200 rounded-b-xl animate-fadeIn">
-          <div className="flex flex-col py-5 space-y-3 px-6 font-medium text-gray-700">
+        <div className="md:hidden bg-gray-900/95 shadow-lg border-t border-gray-800 rounded-b-xl animate-fadeIn">
+          <div className="flex flex-col py-5 space-y-3 px-6 font-medium text-gray-100">
             {navLinks.map(({ to, label }) => (
               <NavLink
                 key={to}
                 to={to}
                 onClick={() => setMobileMenuOpen(false)}
                 className={({ isActive }) =>
-                  `block py-3 px-5 rounded-lg hover:bg-blue-100 transition ${
-                    isActive ? "bg-blue-100 text-blue-700 font-semibold" : ""
+                  `block py-3 px-5 rounded-lg hover:bg-gray-800/30 transition ${
+                    isActive ? "bg-gray-800/70 text-white font-semibold" : ""
                   }`
                 }
               >
@@ -210,28 +198,28 @@ const Navbar = () => {
                 <NavLink
                   to="/my-profile"
                   onClick={() => setMobileMenuOpen(false)}
-                  className="block py-3 px-5 rounded-lg hover:bg-blue-100 transition"
+                  className="block py-3 px-5 rounded-lg hover:bg-gray-800/30 transition"
                 >
                   My Profile
                 </NavLink>
                 <NavLink
                   to="/update-profile"
                   onClick={() => setMobileMenuOpen(false)}
-                  className="block py-3 px-5 rounded-lg hover:bg-blue-100 transition"
+                  className="block py-3 px-5 rounded-lg hover:bg-gray-800/30 transition"
                 >
                   Update Profile
                 </NavLink>
                 <NavLink
                   to="/feedback"
                   onClick={() => setMobileMenuOpen(false)}
-                  className="block py-3 px-5 rounded-lg hover:bg-blue-100 transition"
+                  className="block py-3 px-5 rounded-lg hover:bg-gray-800/30 transition"
                 >
                   Feedback
                 </NavLink>
                 <NavLink
                   to="/help"
                   onClick={() => setMobileMenuOpen(false)}
-                  className="block py-3 px-5 rounded-lg hover:bg-blue-100 transition"
+                  className="block py-3 px-5 rounded-lg hover:bg-gray-800/30 transition"
                 >
                   Help & Support
                 </NavLink>
@@ -240,7 +228,7 @@ const Navbar = () => {
                     handleLogout();
                     setMobileMenuOpen(false);
                   }}
-                  className="text-red-600 block text-left py-3 px-5 rounded-lg hover:bg-red-100 transition font-semibold"
+                  className="text-red-200 block text-left py-3 px-5 rounded-lg hover:bg-red-100 transition font-semibold"
                 >
                   Logout
                 </button>
@@ -250,14 +238,14 @@ const Navbar = () => {
                 <NavLink
                   to="/login"
                   onClick={() => setMobileMenuOpen(false)}
-                  className="block py-3 px-5 rounded-lg hover:bg-blue-100 transition"
+                  className="block py-3 px-5 rounded-lg hover:bg-gray-800/30 transition"
                 >
                   Login
                 </NavLink>
                 <NavLink
                   to="/register"
                   onClick={() => setMobileMenuOpen(false)}
-                  className="block py-3 px-5 bg-blue-700 text-white rounded-lg hover:bg-blue-800 transition"
+                  className="block py-3 px-5 bg-gray-800 text-white rounded-lg hover:bg-gray-900 transition"
                 >
                   Register
                 </NavLink>

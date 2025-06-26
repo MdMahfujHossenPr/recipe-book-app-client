@@ -42,26 +42,33 @@ const AllRecipes = () => {
   }, [selectedCuisine]);
 
   const handleLike = async (recipeId) => {
-    if (isLiked(recipeId)) {
-      window.dispatchEvent(
-        new CustomEvent("show-toast", {
-          detail: {
-            type: "info",
-            message: "আপনি ইতোমধ্যে এই রেসিপিটি লাইক করেছেন!",
-          },
-        })
-      );
-      return;
-    }
-
     setLikingId(recipeId);
     const success = await likeRecipe(recipeId);
     if (success) {
-      setRecipes((prev) =>
-        prev.map((r) =>
-          r._id === recipeId ? { ...r, likes: (r.likes || 0) + 1 } : r
-        )
-      );
+      // Try to get the updated recipe from backend
+      try {
+        const res = await axios.get(
+          `http://localhost:5000/api/recipes/${recipeId}?_=${Date.now()}`
+        ); // prevent cache
+        const updatedRecipe = res.data;
+        setRecipes((prev) =>
+          prev.map((r) =>
+            r._id === recipeId ? { ...r, likes: updatedRecipe.likes } : r
+          )
+        );
+        // Debug: log the updated recipe
+        console.log("Updated recipe after like:", updatedRecipe);
+      } catch (err) {
+        // fallback: increment locally if fetch fails
+        setRecipes((prev) =>
+          prev.map((r) =>
+            r._id === recipeId
+              ? { ...r, likes: r.likes !== undefined ? r.likes + 1 : 1 }
+              : r
+          )
+        );
+        console.warn("Failed to fetch updated recipe, incremented locally.");
+      }
       window.dispatchEvent(
         new CustomEvent("show-toast", {
           detail: { type: "success", message: "লাইক সফল হয়েছে!" },
@@ -158,22 +165,13 @@ const AllRecipes = () => {
                   handleLike(recipe._id);
                 }}
                 disabled={likingId === recipe._id}
-                title={
-                  isLiked(recipe._id) ? "Already liked" : "Like this recipe"
-                }
                 className={`flex items-center gap-1 px-3 py-2 rounded-md transition text-sm ${
                   likingId === recipe._id
                     ? "opacity-50 pointer-events-none"
-                    : isLiked(recipe._id)
-                    ? "bg-green-100 text-green-700"
                     : "bg-gray-200 hover:bg-gray-300 text-gray-700"
                 }`}
               >
-                <FaThumbsUp
-                  className={
-                    isLiked(recipe._id) ? "text-green-600" : "text-blue-500"
-                  }
-                />
+                <FaThumbsUp className="text-blue-500" />
                 {(typeof recipe.likes !== "undefined"
                   ? recipe.likes
                   : recipe.likeCount) || 0}

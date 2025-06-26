@@ -9,6 +9,9 @@ import {
   GoogleAuthProvider,
 } from "firebase/auth";
 import app from "../../firebase/firebase.config";
+import Navbar from "../../components/layout/Navbar";
+import Footer from "../../components/layout/Footer";
+import { useAuth } from "../../context/AuthContext";
 
 const auth = getAuth(app);
 const googleProvider = new GoogleAuthProvider();
@@ -23,6 +26,7 @@ const Register = () => {
   const [errors, setErrors] = useState({ password: "", form: "" });
   const [loading, setLoading] = useState(false);
   const navigate = useNavigate();
+  const { setUser } = useAuth();
 
   // পাসওয়ার্ড যাচাই
   const validatePassword = (pwd) => {
@@ -108,18 +112,37 @@ const Register = () => {
         photoURL:
           formData.photoURL || "https://i.ibb.co/2kRZ1Z5/default-avatar.png",
       });
+      await user.reload();
+      // Use the updated user object directly
+      const updatedUser = auth.currentUser; // Use auth.currentUser after reload for latest info
 
-      await sendUserToBackend(user, "manual", formData.password);
+      await sendUserToBackend(updatedUser, "manual", formData.password);
+
+      const nameToSet = formData.name;
+      const photoToSet =
+        formData.photoURL || "https://i.ibb.co/2kRZ1Z5/default-avatar.png";
 
       localStorage.setItem("isLoggedIn", "true");
       localStorage.setItem(
         "user",
         JSON.stringify({
-          name: user.displayName,
-          email: user.email,
-          photoURL: user.photoURL,
+          uid: updatedUser.uid,
+          email: updatedUser.email,
+          name: nameToSet,
+          profilePicture: photoToSet,
+          authProvider: "manual",
         })
       );
+      if (typeof setUser === "function") {
+        setUser({
+          uid: updatedUser.uid,
+          email: updatedUser.email,
+          name: nameToSet,
+          profilePicture: photoToSet,
+          authProvider: "manual",
+        });
+        window.dispatchEvent(new Event("storage")); // Force AuthContext to sync instantly
+      }
 
       window.dispatchEvent(
         new CustomEvent("show-toast", {

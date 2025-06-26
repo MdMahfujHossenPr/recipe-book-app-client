@@ -16,7 +16,11 @@ const MyRecipes = () => {
       axios
         .get(`http://localhost:5000/api/recipes?email=${user.email}`)
         .then((res) => {
-          setRecipes(res.data);
+          // Filter recipes to only those added by this user (userEmail === user.email)
+          const userRecipes = res.data.filter(
+            (r) => r.userEmail === user.email
+          );
+          setRecipes(userRecipes);
           setLoading(false);
         })
         .catch((err) => {
@@ -53,12 +57,19 @@ const MyRecipes = () => {
         `http://localhost:5000/api/recipes/${_id}`,
         updatedData
       );
+      let updatedRecipe =
+        res.data && res.data.updatedRecipe
+          ? res.data.updatedRecipe
+          : { ...formData };
       setRecipes((prev) =>
-        prev.map((r) => (r._id === _id ? res.data.updatedRecipe : r))
+        prev.map((r) => (r._id === _id ? updatedRecipe : r))
       );
       setEditingRecipe(null);
     } catch (err) {
-      console.error("Error updating recipe:", err);
+      alert(
+        "Error updating recipe: " +
+          (err?.response?.data?.message || err.message)
+      );
     }
   };
 

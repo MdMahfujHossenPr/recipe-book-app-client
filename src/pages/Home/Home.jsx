@@ -60,16 +60,17 @@ const Home = () => {
     const success = await likeRecipe(recipeId);
     if (!success) {
       // Rollback UI if failed
-      fetchTopRecipes();
-    } else {
-      // Optionally, re-fetch to sync with backend
-      fetchTopRecipes();
+      setTopRecipes((prev) =>
+        prev.map((r) =>
+          r._id === recipeId && r.likes > 0 ? { ...r, likes: r.likes - 1 } : r
+        )
+      );
     }
     setLikeInProgress((prev) => ({ ...prev, [recipeId]: false }));
   }
 
   return (
-    <div>
+    <div className="bg-black min-h-screen">
       {/* Banner Section */}
       <Banner />
 
@@ -143,6 +144,108 @@ const Home = () => {
                 </div>
               </RecipeCard>
             ))}
+        </div>
+      </section>
+
+      {/* Unique Section: Ingredient Explorer */}
+      <section className="py-16 px-4 max-w-5xl mx-auto">
+        <h2 className="text-3xl md:text-4xl font-bold text-blue-400 mb-10 text-center">
+          Ingredient Explorer
+        </h2>
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
+          {[
+            { icon: "🍅", name: "Tomato", desc: "Rich in vitamin C and lycopene." },
+            { icon: "🥕", name: "Carrot", desc: "Great for eyesight and skin." },
+            { icon: "🧄", name: "Garlic", desc: "Boosts immunity and flavor." },
+            { icon: "🍋", name: "Lemon", desc: "Adds zest and vitamin C." },
+            { icon: "🥦", name: "Broccoli", desc: "Packed with fiber and nutrients." },
+            { icon: "🌶️", name: "Chili", desc: "Spices up any dish." },
+            { icon: "🧀", name: "Cheese", desc: "Creamy, tangy, and delicious." },
+            { icon: "🍚", name: "Rice", desc: "Staple food for billions." },
+          ].map((item, i) => (
+            <div key={item.name}>
+              <motion.div
+                className="bg-gray-900 border border-blue-700 rounded-2xl shadow-xl p-6 flex flex-col items-center hover:scale-105 transition-transform cursor-pointer"
+                initial={{ scale: 0.8, opacity: 0 }}
+                whileInView={{ scale: 1, opacity: 1 }}
+                transition={{ duration: 0.6, delay: 0.1 * i }}
+                viewport={{ once: true }}
+                whileHover={{ rotate: [0, 8, -8, 0] }}
+              >
+                <span className="text-5xl mb-3">{item.icon}</span>
+                <h3 className="text-lg font-semibold text-blue-300 mb-1">
+                  {item.name}
+                </h3>
+                <p className="text-blue-200 text-center text-sm">
+                  {item.desc}
+                </p>
+              </motion.div>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* Unique Section: Recipe Mood Board */}
+      <section className="py-16 px-4 max-w-6xl mx-auto">
+        <h2 className="text-3xl md:text-4xl font-bold text-blue-400 mb-10 text-center">
+          Recipe Mood Board
+        </h2>
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
+          {[
+            {
+              img: "https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=400&q=80",
+              label: "Family Dinner",
+            },
+            {
+              img: "https://images.unsplash.com/photo-1464306076886-debca5e8a6b0?auto=format&fit=crop&w=400&q=80",
+              label: "Street Food",
+            },
+            {
+              img: "https://images.unsplash.com/photo-1519864600265-abb23847ef2c?auto=format&fit=crop&w=400&q=80",
+              label: "Healthy Start",
+            },
+            {
+              img: "https://images.unsplash.com/photo-1502741338009-cac2772e18bc?auto=format&fit=crop&w=400&q=80",
+              label: "Sweet Moments",
+            },
+            {
+              img: "https://images.unsplash.com/photo-1519864600265-abb23847ef2c?auto=format&fit=crop&w=400&q=80",
+              label: "Brunch Vibes",
+            },
+            {
+              img: "https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=400&q=80",
+              label: "Classic Comfort",
+            },
+            {
+              img: "https://images.unsplash.com/photo-1464306076886-debca5e8a6b0?auto=format&fit=crop&w=400&q=80",
+              label: "Spicy Adventure",
+            },
+            {
+              img: "https://images.unsplash.com/photo-1502741338009-cac2772e18bc?auto=format&fit=crop&w=400&q=80",
+              label: "Dessert Dreams",
+            },
+          ].map((item, i) => (
+            <div key={item.label + i}>
+              <motion.div
+                className="relative group rounded-2xl overflow-hidden shadow-xl border-2 border-blue-700 bg-gray-900"
+                initial={{ scale: 0.9, opacity: 0 }}
+                whileInView={{ scale: 1, opacity: 1 }}
+                transition={{ duration: 0.7, delay: 0.1 * i }}
+                viewport={{ once: true }}
+              >
+                <img
+                  src={item.img}
+                  alt={item.label}
+                  className="w-full h-40 object-cover group-hover:scale-110 transition-transform duration-500"
+                />
+                <div className="absolute bottom-0 left-0 w-full bg-gradient-to-t from-black/80 to-transparent p-3">
+                  <span className="text-blue-200 font-semibold text-lg drop-shadow-lg">
+                    {item.label}
+                  </span>
+                </div>
+              </motion.div>
+            </div>
+          ))}
         </div>
       </section>
     </div>
