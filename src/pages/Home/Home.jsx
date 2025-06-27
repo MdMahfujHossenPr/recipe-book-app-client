@@ -59,7 +59,7 @@ const Home = () => {
 
     const success = await likeRecipe(recipeId);
     if (!success) {
-      // Rollback UI if failed
+      // If like failed, revert optimistic update
       setTopRecipes((prev) =>
         prev.map((r) =>
           r._id === recipeId && r.likes > 0 ? { ...r, likes: r.likes - 1 } : r
