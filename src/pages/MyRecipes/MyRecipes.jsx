@@ -16,7 +16,7 @@ const MyRecipes = () => {
       axios
         .get(`http://localhost:5000/api/recipes?email=${user.email}`)
         .then((res) => {
-          // Filter recipes to only those added by this user (userEmail === user.email)
+          // Filter recipes to only those added by this User (userEmail === user.email)
           const userRecipes = res.data.filter(
             (r) => r.userEmail === user.email
           );
