@@ -43,7 +43,7 @@ const Login = () => {
         };
         localStorage.setItem("isLoggedIn", "true");
         localStorage.setItem("user", JSON.stringify(userObj));
-        if (typeof setUser === "function") setUser(userObj); // Ensure context updates
+        if (typeof setUser === "function") setUser(userObj);  
         window.dispatchEvent(new Event("storage")); // Force update for all tabs/components
         toast.success("✅ Login successful!");
         setTimeout(() => navigate("/"), 1200);
