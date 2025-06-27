@@ -223,125 +223,129 @@ const Register = () => {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-cyan-50 px-4">
-      <div className="bg-white p-8 rounded-md shadow-lg w-full max-w-sm">
-        <h2 className="text-2xl font-semibold text-cyan-600 mb-6 text-center">
-          Register
-        </h2>
+    <>
+      <Navbar />
+      <div className="min-h-screen flex items-center justify-center bg-black px-4">
+        <div className="bg-gray-900 p-8 rounded-md shadow-lg w-full max-w-sm">
+          <h2 className="text-2xl font-semibold text-blue-500 mb-6 text-center">
+            Register
+          </h2>
 
-        {errors.form && (
-          <div className="text-red-500 text-sm mb-4">{errors.form}</div>
-        )}
+          {errors.form && (
+            <div className="text-red-500 text-sm mb-4">{errors.form}</div>
+          )}
 
-        <form onSubmit={handleSubmit} className="space-y-4">
-          <div>
-            <label
-              htmlFor="name"
-              className="block text-sm font-medium text-cyan-700"
+          <form onSubmit={handleSubmit} className="space-y-4">
+            <div>
+              <label
+                htmlFor="name"
+                className="block text-sm font-medium text-blue-400"
+              >
+                Name
+              </label>
+              <input
+                id="name"
+                name="name"
+                type="text"
+                value={formData.name}
+                onChange={handleChange}
+                required
+                className="mt-1 block w-full px-3 py-2 border border-gray-600 rounded-md shadow-sm bg-gray-800 text-blue-400 focus:outline-none focus:ring-2 focus:ring-blue-500"
+              />
+            </div>
+
+            <div>
+              <label
+                htmlFor="photoURL"
+                className="block text-sm font-medium text-blue-400"
+              >
+                Photo URL (optional)
+              </label>
+              <input
+                id="photoURL"
+                name="photoURL"
+                type="text"
+                value={formData.photoURL}
+                onChange={handleChange}
+                className="mt-1 block w-full px-3 py-2 border border-gray-600 rounded-md shadow-sm bg-gray-800 text-blue-400 focus:outline-none focus:ring-2 focus:ring-blue-500"
+              />
+            </div>
+
+            <div>
+              <label
+                htmlFor="email"
+                className="block text-sm font-medium text-blue-400"
+              >
+                Email
+              </label>
+              <input
+                id="email"
+                name="email"
+                type="email"
+                value={formData.email}
+                onChange={handleChange}
+                required
+                className="mt-1 block w-full px-3 py-2 border border-gray-600 rounded-md shadow-sm bg-gray-800 text-blue-400 focus:outline-none focus:ring-2 focus:ring-blue-500"
+              />
+            </div>
+
+            <div>
+              <label
+                htmlFor="password"
+                className="block text-sm font-medium text-blue-400"
+              >
+                Password
+              </label>
+              <input
+                id="password"
+                name="password"
+                type="password"
+                value={formData.password}
+                onChange={handleChange}
+                required
+                className={`mt-1 block w-full px-3 py-2 border rounded-md shadow-sm bg-gray-800 text-blue-400 focus:outline-none focus:ring-2 focus:ring-blue-500 ${
+                  errors.password ? "border-red-500" : "border-gray-600"
+                }`}
+              />
+              {errors.password && (
+                <p className="text-red-500 text-xs mt-1">{errors.password}</p>
+              )}
+            </div>
+
+            <button
+              type="submit"
+              disabled={loading}
+              className="w-full bg-blue-600 hover:bg-blue-700 text-white py-2 rounded-md transition"
             >
-              Name
-            </label>
-            <input
-              id="name"
-              name="name"
-              type="text"
-              value={formData.name}
-              onChange={handleChange}
-              required
-              className="mt-1 block w-full px-3 py-2 border border-cyan-300 rounded-md shadow-sm text-cyan-800 focus:outline-none focus:ring-2 focus:ring-cyan-500"
-            />
-          </div>
+              {loading ? "Loading..." : "Register"}
+            </button>
+          </form>
 
-          <div>
-            <label
-              htmlFor="photoURL"
-              className="block text-sm font-medium text-cyan-700"
-            >
-              Photo URL (optional)
-            </label>
-            <input
-              id="photoURL"
-              name="photoURL"
-              type="text"
-              value={formData.photoURL}
-              onChange={handleChange}
-              className="mt-1 block w-full px-3 py-2 border border-cyan-300 rounded-md shadow-sm text-cyan-800 focus:outline-none focus:ring-2 focus:ring-cyan-500"
-            />
-          </div>
-
-          <div>
-            <label
-              htmlFor="email"
-              className="block text-sm font-medium text-cyan-700"
-            >
-              Email
-            </label>
-            <input
-              id="email"
-              name="email"
-              type="email"
-              value={formData.email}
-              onChange={handleChange}
-              required
-              className="mt-1 block w-full px-3 py-2 border border-cyan-300 rounded-md shadow-sm text-cyan-800 focus:outline-none focus:ring-2 focus:ring-cyan-500"
-            />
-          </div>
-
-          <div>
-            <label
-              htmlFor="password"
-              className="block text-sm font-medium text-cyan-700"
-            >
-              Password
-            </label>
-            <input
-              id="password"
-              name="password"
-              type="password"
-              value={formData.password}
-              onChange={handleChange}
-              required
-              className={`mt-1 block w-full px-3 py-2 border rounded-md shadow-sm text-cyan-800 focus:outline-none focus:ring-2 focus:ring-cyan-500 ${
-                errors.password ? "border-red-500" : "border-cyan-300"
-              }`}
-            />
-            {errors.password && (
-              <p className="text-red-500 text-xs mt-1">{errors.password}</p>
-            )}
+          <div className="mt-4 flex items-center justify-center space-x-3">
+            <hr className="w-1/3 border-gray-600" />
+            <span className="text-blue-400 font-semibold">OR</span>
+            <hr className="w-1/3 border-gray-600" />
           </div>
 
           <button
-            type="submit"
+            onClick={handleGoogleLogin}
             disabled={loading}
-            className="w-full bg-cyan-600 hover:bg-cyan-700 text-white py-2 rounded-md transition"
+            className="mt-4 flex items-center justify-center space-x-2 w-full border border-blue-600 text-blue-400 py-2 rounded-md hover:bg-blue-600 hover:text-white transition"
           >
-            {loading ? "Loading..." : "Register"}
+            <FaGoogle />
+            <span>Continue with Google</span>
           </button>
-        </form>
 
-        <div className="mt-4 flex items-center justify-center space-x-3">
-          <hr className="w-1/3 border-cyan-300" />
-          <span className="text-cyan-500 font-semibold">OR</span>
-          <hr className="w-1/3 border-cyan-300" />
+          <p className="mt-4 text-center text-blue-400">
+            Already have an account?{" "}
+            <Link to="/login" className="font-semibold underline">
+              Login here
+            </Link>
+          </p>
         </div>
-
-        <button
-          onClick={handleGoogleLogin}
-          disabled={loading}
-          className="mt-4 flex items-center justify-center space-x-2 w-full border border-cyan-600 text-cyan-600 py-2 rounded-md hover:bg-cyan-600 hover:text-white transition"
-        >
-          <FaGoogle />
-          <span>Continue with Google</span>
-        </button>
-
-        <p className="mt-4 text-center text-cyan-700">
-          Already have an account?{" "}
-          <Link to="/login" className="font-semibold underline">
-            Login here
-          </Link>
-        </p>
       </div>
-    </div>
+      <Footer />
+    </>
   );
 };
 

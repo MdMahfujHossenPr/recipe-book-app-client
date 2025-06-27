@@ -51,12 +51,16 @@ const Navbar = () => {
         {/* Logo */}
         <Link
           to="/"
-          className="text-3xl font-extrabold text-gray-900 dark:text-white hover:text-gray-700 dark:hover:text-gray-200 transition-shadow duration-300 shadow-gray-900/40 hover:shadow-lg"
+          className="flex items-center gap-2 text-3xl font-extrabold text-gray-900 dark:text-white hover:text-gray-700 dark:hover:text-gray-200 transition-shadow duration-300 shadow-gray-900/40 hover:shadow-lg"
         >
-          RecipeBook{" "}
-          <span role="img" aria-label="bowl">
-            🍲
+          <span className="inline-flex items-center justify-center h-12 w-12 rounded-full bg-black shadow-md border-2 border-blue-400 overflow-hidden">
+            <img
+              src="/logo.png"
+              alt="Logo"
+              className="h-10 w-10 object-contain rounded-full"
+            />
           </span>
+          RecipeBook
         </Link>
         {/* Theme Toggle Button */}
         <div className="ml-4">
