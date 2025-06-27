@@ -13,7 +13,7 @@ const Feedback = () => {
     e.preventDefault();
     setSubmitted(true);
 
-    // Reset form data after submission (optional)
+    // Reset form data after submission (Optional)
     setFormData({ name: '', email: '', rating: '', message: '' });
   };
 
