@@ -11,7 +11,7 @@ const ErrorPage = () => {
         initial={{ scale: 0 }}
         animate={{ scale: 1 }}
         transition={{ duration: 0.6 }}
-        src="https://i.ibb.co/fkJ2rVY/404-error.png"
+        src="https://i.ibb.co/N658SVPv/error.png"
         alt="404 Error"
         className="w-full max-w-md mb-6"
       />
