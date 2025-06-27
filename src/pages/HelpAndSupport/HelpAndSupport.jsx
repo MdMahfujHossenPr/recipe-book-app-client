@@ -1,4 +1,3 @@
-// src/pages/HelpAndSupport/HelpAndSupport.jsx
 import React, { useState } from 'react';
 
 const HelpAndSupport = () => {
