@@ -39,7 +39,8 @@ const Register = () => {
     setFormData((prev) => ({ ...prev, [e.target.name]: e.target.value }));
   };
 
-  // ইউজার ডাটা backend এ পাঠানো ফাংশন (method সহ)
+   
+  // This function sends user data to the backend after registration
   const sendUserToBackend = async (user, method, password = "") => {
     try {
       const name = user.displayName || formData.name || "";
