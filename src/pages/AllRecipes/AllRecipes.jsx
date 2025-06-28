@@ -88,7 +88,7 @@ const AllRecipes = () => {
   if (loading) {
     return (
       <p className="text-center mt-10 text-lg font-semibold text-gray-600">
-        Loading recipes...
+        <span className="loading loading-bars loading-md"></span>
       </p>
     );
   }

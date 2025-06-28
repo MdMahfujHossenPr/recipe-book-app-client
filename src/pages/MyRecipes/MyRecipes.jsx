@@ -98,7 +98,7 @@ const MyRecipes = () => {
 
   if (loading)
     return (
-      <p className="text-center mt-10 text-lg font-semibold">Loading...</p>
+      <p className="text-center mt-10 text-lg font-semibold"><span className="loading loading-bars loading-md"></span></p>
     );
 
   return (
