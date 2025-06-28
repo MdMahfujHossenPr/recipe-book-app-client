@@ -69,13 +69,16 @@ const AddRecipe = () => {
     };
 
     try {
-      const response = await fetch("http://localhost:5000/api/recipes", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify(recipeData),
-      });
+      const response = await fetch(
+        "https://recipe-book-app-server-ecru.vercel.app/api/recipes",
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify(recipeData),
+        }
+      );
 
       const data = await response.json();
 

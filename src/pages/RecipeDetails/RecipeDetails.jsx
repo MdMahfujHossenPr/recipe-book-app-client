@@ -2,7 +2,13 @@ import React, { useEffect, useState, useContext } from "react";
 import { useParams } from "react-router-dom";
 import { AuthContext } from "../../context/AuthContext";
 import { LikeContext } from "../../context/LikeContext";
-import { FaRegClock, FaUser, FaHeart, FaUtensils, FaListUl } from "react-icons/fa";
+import {
+  FaRegClock,
+  FaUser,
+  FaHeart,
+  FaUtensils,
+  FaListUl,
+} from "react-icons/fa";
 
 const RecipeDetails = () => {
   const { id } = useParams();
@@ -19,7 +25,9 @@ const RecipeDetails = () => {
     const fetchRecipe = async () => {
       try {
         setLoading(true);
-        const res = await fetch(`http://localhost:5000/api/recipes/${id}`);
+        const res = await fetch(
+          `https://recipe-book-app-server-ecru.vercel.app/api/recipes/${id}`
+        );
         const data = await res.json();
         setRecipe(data);
         setLikeCount(data.likes || data.likeCount || 0);
@@ -48,13 +56,17 @@ const RecipeDetails = () => {
     return (
       <div className="flex flex-col items-center justify-center min-h-[40vh]">
         <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-500 mb-4"></div>
-        <p className="text-center text-gray-600 font-medium text-lg">Loading recipe...</p>
+        <p className="text-center text-gray-600 font-medium text-lg">
+          Loading recipe...
+        </p>
       </div>
     );
   if (error)
     return (
       <div className="flex flex-col items-center justify-center min-h-[40vh]">
-        <p className="text-center text-red-500 font-semibold text-lg mb-4">{error}</p>
+        <p className="text-center text-red-500 font-semibold text-lg mb-4">
+          {error}
+        </p>
       </div>
     );
   if (!recipe) return null;
@@ -90,7 +102,9 @@ const RecipeDetails = () => {
               <div className="flex items-center gap-3 mt-6">
                 <FaRegClock className="text-blue-400" />
                 <span className="font-semibold">Preparation Time:</span>
-                <span className="ml-2">{recipe.prepTime ? `${recipe.prepTime} minutes` : "N/A"}</span>
+                <span className="ml-2">
+                  {recipe.prepTime ? `${recipe.prepTime} minutes` : "N/A"}
+                </span>
               </div>
               <div className="flex items-center gap-3 mt-4">
                 <FaUser className="text-blue-400" />
@@ -99,7 +113,9 @@ const RecipeDetails = () => {
               </div>
               <div className="flex items-center gap-3 mt-4">
                 <span className="font-semibold">Categories:</span>
-                <span className="ml-2">{recipe.categories?.join(", ") || "N/A"}</span>
+                <span className="ml-2">
+                  {recipe.categories?.join(", ") || "N/A"}
+                </span>
               </div>
             </div>
             <div className="space-y-6 text-gray-700 dark:text-gray-200 text-lg flex flex-col justify-between">
@@ -114,11 +130,15 @@ const RecipeDetails = () => {
               <div className="flex items-center gap-4 mt-8">
                 <button
                   onClick={handleLike}
-                  disabled={liking || (user && recipe?.userEmail === user.email)}
+                  disabled={
+                    liking || (user && recipe?.userEmail === user.email)
+                  }
                   className={`flex items-center gap-2 px-6 py-3 rounded-xl font-bold text-lg shadow-lg transition duration-200
-                    ${liking || (user && recipe?.userEmail === user.email)
-                      ? "bg-gray-300 dark:bg-gray-700 text-gray-400 cursor-not-allowed"
-                      : "bg-gradient-to-r from-blue-500 to-blue-700 hover:from-blue-600 hover:to-blue-800 text-white cursor-pointer"}
+                    ${
+                      liking || (user && recipe?.userEmail === user.email)
+                        ? "bg-gray-300 dark:bg-gray-700 text-gray-400 cursor-not-allowed"
+                        : "bg-gradient-to-r from-blue-500 to-blue-700 hover:from-blue-600 hover:to-blue-800 text-white cursor-pointer"
+                    }
                   `}
                 >
                   <FaHeart className={liking ? "animate-pulse" : ""} />

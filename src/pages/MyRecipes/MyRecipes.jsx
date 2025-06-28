@@ -14,7 +14,9 @@ const MyRecipes = () => {
   useEffect(() => {
     if (user?.email) {
       axios
-        .get(`http://localhost:5000/api/recipes?email=${user.email}`)
+        .get(
+          `https://recipe-book-app-server-ecru.vercel.app/api/recipes?email=${user.email}`
+        )
         .then((res) => {
           // Filter recipes to only those added by this User (userEmail === user.email)
           const userRecipes = res.data.filter(
@@ -39,7 +41,7 @@ const MyRecipes = () => {
 
     try {
       const res = await axios.delete(
-        `http://localhost:5000/api/recipes/${id}?userEmail=${encodeURIComponent(
+        `https://recipe-book-app-server-ecru.vercel.app/api/recipes/${id}?userEmail=${encodeURIComponent(
           user.email
         )}`
       );
@@ -70,7 +72,7 @@ const MyRecipes = () => {
     try {
       const { _id, ...updatedData } = formData;
       const res = await axios.put(
-        `http://localhost:5000/api/recipes/${_id}`,
+        `https://recipe-book-app-server-ecru.vercel.app/api/recipes/${_id}`,
         updatedData
       );
       let updatedRecipe =

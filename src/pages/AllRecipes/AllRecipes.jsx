@@ -20,7 +20,7 @@ const AllRecipes = () => {
     setLoading(true);
     setError(null);
     try {
-      let url = "http://localhost:5000/api/recipes";
+      let url = "https://recipe-book-app-server-ecru.vercel.app/api/recipes";
       if (selectedCuisine) {
         url += `?cuisine=${encodeURIComponent(selectedCuisine)}`;
       }
@@ -28,9 +28,7 @@ const AllRecipes = () => {
       setRecipes(res.data);
     } catch (err) {
       console.error("Error loading recipes:", err);
-      setError(
-        "Failed to load recipes. Please try again later."
-      );
+      setError("Failed to load recipes. Please try again later.");
     } finally {
       setLoading(false);
     }
@@ -48,7 +46,7 @@ const AllRecipes = () => {
       // Try to get the updated recipe from backend
       try {
         const res = await axios.get(
-          `http://localhost:5000/api/recipes/${recipeId}?_=${Date.now()}`
+          `https://recipe-book-app-server-ecru.vercel.app/api/recipes/${recipeId}?_=${Date.now()}`
         ); // prevent cache
         const updatedRecipe = res.data;
         setRecipes((prev) =>

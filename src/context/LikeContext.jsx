@@ -15,7 +15,7 @@ export const LikeProvider = ({ children }) => {
   const likeRecipe = async (recipeId) => {
     try {
       const res = await fetch(
-        `http://localhost:5000/api/recipes/${recipeId}/like`,
+        `https://recipe-book-app-server-ecru.vercel.app/api/recipes/${recipeId}/like`,
         {
           method: "PUT",
           headers: { "Content-Type": "application/json" },

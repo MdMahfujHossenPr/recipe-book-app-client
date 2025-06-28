@@ -10,6 +10,8 @@ import "react-toastify/dist/ReactToastify.css";
 import Navbar from "../../components/layout/Navbar";
 import Footer from "../../components/layout/Footer";
 import { useAuth } from "../../context/AuthContext";
+import { Player } from "@lottiefiles/react-lottie-player";
+import LoginLottie from "../../assets/lotties/login.json";
 
 const Login = () => {
   const [email, setEmail] = useState("");
@@ -26,11 +28,14 @@ const Login = () => {
     }
     setLoading(true);
     try {
-      const res = await fetch("http://localhost:5000/api/users/login", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email, password, method: "manual" }),
-      });
+      const res = await fetch(
+        "https://recipe-book-app-server-ecru.vercel.app/api/users/login",
+        {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ email, password, method: "manual" }),
+        }
+      );
       const data = await res.json();
       if (res.ok && data?.user) {
         const userObj = {
@@ -43,7 +48,7 @@ const Login = () => {
         };
         localStorage.setItem("isLoggedIn", "true");
         localStorage.setItem("user", JSON.stringify(userObj));
-        if (typeof setUser === "function") setUser(userObj);  
+        if (typeof setUser === "function") setUser(userObj);
         window.dispatchEvent(new Event("storage")); // Force update for all tabs/components
         toast.success("✅ Login successful!");
         setTimeout(() => navigate("/"), 1200);
@@ -61,15 +66,18 @@ const Login = () => {
     try {
       const result = await signInWithPopup(auth, googleProvider);
       const user = result.user;
-      const res = await fetch("http://localhost:5000/api/users/login", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          email: user.email,
-          name: user.displayName,
-          method: "google",
-        }),
-      });
+      const res = await fetch(
+        "https://recipe-book-app-server-ecru.vercel.app/api/users/login",
+        {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            email: user.email,
+            name: user.displayName,
+            method: "google",
+          }),
+        }
+      );
       const data = await res.json();
       if (res.ok && data?.user) {
         const userObj = {
@@ -97,8 +105,23 @@ const Login = () => {
   return (
     <div className="min-h-screen flex flex-col bg-black">
       <Navbar />
-      <div className="flex-grow flex items-center justify-center my-32">
-        <div className="bg-[#18181b] p-10 rounded-xl shadow-2xl w-full max-w-lg">
+      <div className="flex-grow flex flex-col md:flex-row items-center justify-center my-12 md:my-32 gap-8">
+        <div className="flex flex-col items-center justify-center w-full md:w-auto">
+          <Player
+            autoplay
+            loop
+            src={LoginLottie}
+            style={{
+              width: "100%",
+              maxWidth: 480,
+              minWidth: 220,
+              height: "auto",
+              maxHeight: 520,
+            }}
+            className="w-full md:w-[480px] h-auto max-h-[520px]"
+          />
+        </div>
+        <div className="bg-[#18181b] p-6 md:p-10 rounded-xl shadow-2xl w-full max-w-lg">
           <h2 className="text-3xl font-semibold text-blue-500 mb-8 text-center">
             Login to Your Account
           </h2>

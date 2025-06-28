@@ -12,6 +12,8 @@ import app from "../../firebase/firebase.config";
 import Navbar from "../../components/layout/Navbar";
 import Footer from "../../components/layout/Footer";
 import { useAuth } from "../../context/AuthContext";
+import Lottie from "lottie-react";
+import registerLottie from "../../assets/lotties/register.json";
 
 const auth = getAuth(app);
 const googleProvider = new GoogleAuthProvider();
@@ -39,7 +41,6 @@ const Register = () => {
     setFormData((prev) => ({ ...prev, [e.target.name]: e.target.value }));
   };
 
-   
   // This function sends user data to the backend after registration
   const sendUserToBackend = async (user, method, password = "") => {
     try {
@@ -51,18 +52,21 @@ const Register = () => {
         "https://i.ibb.co/2kRZ1Z5/default-avatar.png";
       const pwd =
         method === "manual" ? password || formData.password || "" : "";
-      const res = await fetch("http://localhost:5000/api/users", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          name,
-          email,
-          photoURL,
-          password: pwd,
-          method: method || "manual",
-        }),
-        credentials: "include",
-      });
+      const res = await fetch(
+        "https://recipe-book-app-server-ecru.vercel.app/api/users",
+        {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            name,
+            email,
+            photoURL,
+            password: pwd,
+            method: method || "manual",
+          }),
+          credentials: "include",
+        }
+      );
       const data = await res.json();
       if (!res.ok) {
         window.dispatchEvent(
@@ -227,6 +231,16 @@ const Register = () => {
     <>
       <Navbar />
       <div className="min-h-screen flex items-center justify-center bg-black px-4">
+        <Lottie
+          animationData={registerLottie}
+          style={{
+            width: "100%",
+            maxWidth: 400,
+            minWidth: 200,
+            height: "auto",
+          }}
+          loop={true}
+        />
         <div className="bg-gray-900 p-8 rounded-md shadow-lg w-full max-w-sm">
           <h2 className="text-2xl font-semibold text-blue-500 mb-6 text-center">
             Register

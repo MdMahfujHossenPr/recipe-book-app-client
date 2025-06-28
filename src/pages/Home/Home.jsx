@@ -22,7 +22,9 @@ const Home = () => {
     setLoading(true);
     setError(null);
     try {
-      const res = await fetch("http://localhost:5000/api/recipes/top-liked");
+      const res = await fetch(
+        "https://recipe-book-app-server-ecru.vercel.app/api/recipes/top-liked"
+      );
       if (!res.ok) throw new Error("ফেচ করতে সমস্যা হয়েছে");
       const data = await res.json();
       setTopRecipes(data);
